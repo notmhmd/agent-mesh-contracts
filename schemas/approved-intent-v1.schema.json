@@ -14,7 +14,11 @@
     "idempotency_key": { "type": "string", "minLength": 8 },
     "time_in_force": { "type": "string", "enum": ["DAY", "GTC", "IOC", "FOK"] },
     "environment": { "type": "string", "enum": ["paper", "live"] },
-    "created_at_unix": { "type": "number" }
+    "created_at_unix": { "type": "number" },
+    "traceparent": {
+      "type": "string",
+      "description": "Optional W3C traceparent from producer for distributed tracing (e.g. OpenTelemetry)."
+    }
   },
   "additionalProperties": true
 }
