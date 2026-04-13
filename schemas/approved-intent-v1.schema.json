@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-mesh.local/schemas/approved-intent-v1.json",
+  "title": "ApprovedIntentV1",
+  "type": "object",
+  "required": ["schema_version", "intent_id", "trace_id", "symbol", "side", "qty", "idempotency_key", "created_at_unix"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "intent_id": { "type": "string", "format": "uuid" },
+    "trace_id": { "type": "string" },
+    "symbol": { "type": "string" },
+    "side": { "type": "string", "enum": ["BUY", "SELL"] },
+    "qty": { "type": "integer", "minimum": 1 },
+    "idempotency_key": { "type": "string", "minLength": 8 },
+    "time_in_force": { "type": "string", "enum": ["DAY", "GTC", "IOC", "FOK"] },
+    "environment": { "type": "string", "enum": ["paper", "live"] },
+    "created_at_unix": { "type": "number" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-mesh.local/schemas/signal-v1.json",
+  "title": "SignalV1",
+  "type": "object",
+  "required": ["schema_version", "trace_id", "symbol", "side", "confidence", "created_at_unix"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "trace_id": { "type": "string", "minLength": 8 },
+    "symbol": { "type": "string", "pattern": "^[A-Z0-9.-]{1,16}$" },
+    "side": { "type": "string", "enum": ["BUY", "SELL", "FLAT"] },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "horizon_sec": { "type": "integer", "minimum": 0 },
+    "invalidates_at_unix": { "type": "integer" },
+    "features_ref": { "type": "string", "description": "Pointer to blob/row id" },
+    "source": { "type": "string" },
+    "created_at_unix": { "type": "number" }
+  },
+  "additionalProperties": true
+}
